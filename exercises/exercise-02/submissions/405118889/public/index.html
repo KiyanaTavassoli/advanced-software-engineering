@@ -121,7 +121,7 @@
 
 
 
-// جست‌وجوی فیلم بر اساس نام
+
 async function searchMovies() {
     const title = document.getElementById("movieSearch").value;
 
@@ -147,7 +147,6 @@ async function searchMovies() {
         return;
     }
 
-    // نمایش نتایج جست‌وجو
     movies.forEach(movie => {
         const li = document.createElement("li");
 
@@ -164,7 +163,6 @@ async function searchMovies() {
 }
 
 
-// دریافت جزئیات فیلم و کارگردان
 async function showMovieDetails(imdbID) {
     const response = await fetch(`/api/movies/${imdbID}`);
     const movie = await response.json();

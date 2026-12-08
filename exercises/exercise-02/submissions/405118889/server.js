@@ -12,12 +12,11 @@ app.use(express.static("public"));
 const OMDB_API_KEY = process.env.OMDB_API_KEY;
 const OMDB_URL = "https://www.omdbapi.com/";
 
-// دریافت تمام کارگردان‌های محلی
+
 app.get("/directors", (req, res) => {
     res.json(directorService.getAllDirectors());
 });
 
-// جست‌وجوی کارگردان در داده‌های محلی
 app.get("/directors/search/:name", (req, res) => {
     const result = directorService.getDirectorByName(req.params.name);
 
@@ -30,7 +29,6 @@ app.get("/directors/search/:name", (req, res) => {
     res.json(result);
 });
 
-// اضافه کردن کارگردان به آرایه محلی
 app.post("/directors", (req, res) => {
     const { id, name, title } = req.body;
 
@@ -39,7 +37,6 @@ app.post("/directors", (req, res) => {
     res.json({ message: result });
 });
 
-// جست‌وجوی فیلم در دیتابیس OMDb
 app.get("/api/movies/search", async (req, res) => {
     try {
         const title = req.query.title;
@@ -79,7 +76,7 @@ app.get("/api/movies/search", async (req, res) => {
     }
 });
 
-// دریافت جزئیات یک فیلم و نام کارگردان آن
+
 app.get("/api/movies/:imdbID", async (req, res) => {
     try {
         const imdbID = req.params.imdbID;

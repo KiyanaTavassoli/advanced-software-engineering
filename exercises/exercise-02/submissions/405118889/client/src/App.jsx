@@ -3,28 +3,22 @@ import { useState } from "react";
 import "./App.css";
 
 function App() {
-  // اطلاعات اولیه کارگردان‌ها
   const [directors, setDirectors] = useState([
     { id: 1, name: "Christopher Nolan", title: "Interstellar" },
     { id: 2, name: "Gus Van Sant", title: "Good Will Hunting" },
     { id: 3, name: "Christopher Nolan", title: "Inception" }
   ]);
 
-  // اطلاعات فرم
   const [directorId, setDirectorId] = useState("");
   const [directorName, setDirectorName] = useState("");
   const [movieTitle, setMovieTitle] = useState("");
 
-  // پیام بعد از اضافه کردن
   const [message, setMessage] = useState("");
 
-  // نمایش سه فیلم برتر
   const [showTopThree, setShowTopThree] = useState(false);
 
-  // جست‌وجوی فیلم
   const [searchTitle, setSearchTitle] = useState("");
 
-  // اضافه کردن کارگردان جدید
   function addDirector(event) {
     event.preventDefault();
 
@@ -43,12 +37,10 @@ function App() {
     setMovieTitle("");
   }
 
-  // نمایش سه فیلم
   function getTopThree() {
     setShowTopThree(true);
   }
 
-  // جست‌وجوی فیلم (اتصال API را بعداً اضافه می‌کنیم)
   function searchMovies(event) {
     event.preventDefault();
 
